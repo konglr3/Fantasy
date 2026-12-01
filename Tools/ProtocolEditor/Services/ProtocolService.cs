@@ -23,8 +23,17 @@ public static partial class ProtocolService
 
     public static string[] Languages()
     {
-        var root = Path.Combine(AppContext.BaseDirectory, "Templates");
-        return Directory.Exists(root) ? Directory.GetDirectories(root).Select(d => Path.GetFileName(d)!).Order().ToArray() : [];
+        try
+        {
+            return Directory.GetDirectories(TemplateHelper.GetTemplatesRoot())
+                .Select(d => Path.GetFileName(d)!)
+                .Order()
+                .ToArray();
+        }
+        catch (DirectoryNotFoundException)
+        {
+            return [];
+        }
     }
 
     /// <summary>

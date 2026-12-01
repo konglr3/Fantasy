@@ -1,0 +1,9 @@
+.DS_Store
+temp
+library
+local
+release
+node_modules
+bin/js/bundles
+# 本地目录联接 → 仓库 Packages/Client/Laya，用 setup-fantasy-package.bat 创建
+packages/fantasy-laya

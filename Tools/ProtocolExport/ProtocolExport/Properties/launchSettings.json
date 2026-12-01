@@ -3,7 +3,7 @@
   "profiles": {
     "ProtocolExport": {
       "commandName": "Project",
-      "commandLineArgs": "-p ../NetworkProtocol -o c:cs=../../../Demo/DotNet/Client/Generate/NetworkProtocol -o s:cs=../../../Demo/DotNet/Server/Generate/NetworkProtocol -o c:cs=../../../Demo/Unity/Client/Assets/Scripts/Generate/NetworkProtocol -o s:cs=../../../Demo/Unity/Server/Generate/NetworkProtocol",
+      "commandLineArgs": "-p ../NetworkProtocol -o c:cs=../../../Demo/DotNet/Client/Generate/NetworkProtocol -o s:cs=../../../Demo/DotNet/Server/Generate/NetworkProtocol -o c:cs=../../../Demo/Unity/Client/Assets/Scripts/Generate/NetworkProtocol -o s:cs=../../../Demo/Unity/Server/Generate/NetworkProtocol -o c:ts=../../../Demo/Laya/Client/src/Generate/NetworkProtocol",
       "workingDirectory": "$(ProjectDir)",
       "environmentVariables": {
       }

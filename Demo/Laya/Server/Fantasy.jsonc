@@ -1,0 +1,35 @@
+{
+  // 编辑器按这个文件提供补全和检查，不影响运行。
+  "$schema": "../../../Packages/Server/Config/Fantasy.schema.json",
+
+  "worlds": [
+    {
+      "id": 1,
+      "name": "WorldA",
+      "databases": [
+        { "name": "fantasy_next", "type": "MongoDB" }
+      ]
+    }
+  ],
+
+  // Laya / 浏览器客户端走 WebSocket；包格式与 TCP 外网一致。
+  "machines": [
+    {
+      "id": 1,
+      "outerIP": "127.0.0.1",
+      "outerBindIP": "127.0.0.1",
+      "innerBindIP": "127.0.0.1",
+      "processes": [
+        {
+          "id": 1,
+          "scenes": [
+            { "id": 1, "world": 1, "type": "Gate", "innerPort": 10001, "outer": { "protocol": "WebSocket", "port": 20001 } },
+            { "id": 2, "world": 1, "type": "Map", "innerPort": 10002 },
+            { "id": 3, "world": 1, "type": "Chat", "startupOrder": 1, "innerPort": 10003 },
+            { "id": 4, "world": 1, "type": "Map", "innerPort": 10004 }
+          ]
+        }
+      ]
+    }
+  ]
+}

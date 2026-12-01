@@ -1,0 +1,20 @@
+{
+  "alias": [
+    {
+      "oldName": "~/packages/fantasy-laya/src",
+      "newName": "packages/fantasy-laya/src/index.ts"
+    },
+    {
+      "oldName": "~/packages/fantasy-laya/src/",
+      "newName": "packages/fantasy-laya/src/"
+    },
+    {
+      "oldName": "@fantasy/laya",
+      "newName": "packages/fantasy-laya/src/index.ts"
+    },
+    {
+      "oldName": "@fantasy/laya/",
+      "newName": "packages/fantasy-laya/src/"
+    }
+  ]
+}

@@ -18,11 +18,13 @@ cd Tools/ProtocolExport/ProtocolExport
 # -o 目标:语言=输出目录，可以写多个。相对路径以当前工作目录为准，输出目录不存在会自动创建。
 #   目标 c = 客户端：只导出 Outer，额外生成发送扩展方法 OuterMessageHelper.cs
 #   目标 s = 服务器：导出 Outer + Inner + RoamingType.cs
-#   语言目前只有 cs，对应 Templates/cs/ 下的 Scriban 模板。想生成别的语言，就照着写一套模板放进 Templates/<语言>/
+#   语言目前支持 cs（C#）和 ts（Laya / TypeScript），对应 Templates/<语言>/ 下的 Scriban 模板。
 dotnet run -- -p ../NetworkProtocol \
   -o c:cs=../../../Demo/DotNet/Client/Generate/NetworkProtocol \
-  -o s:cs=../../../Demo/DotNet/Server/Generate/NetworkProtocol
+  -o s:cs=../../../Demo/DotNet/Server/Generate/NetworkProtocol \
+  -o c:ts=../../../Demo/Laya/Client/src/Generate/NetworkProtocol
 ```
+
 
 - **默认参数**：不带参数直接 `dotnet run`，或在 Rider / Visual Studio 里运行时，用的是 `Properties/launchSettings.json` 里的参数（仓库默认导出到 DotNet 和 Unity 两个 Demo）。用到自己的项目时，改那里的 `-p` 和 `-o` 就行。其中 `workingDirectory` 只在 IDE 里生效，命令行下要先 `cd` 到工程目录。
 - **出错不留半套输出**：全部校验通过后才写缓存和代码。失败时打印 `errors: ...`，退出码为 1。校验类错误（重名、缺响应名、编号冲突等）一次全部列出；语法错误（字段格式、`map` 格式、`NetworkProtocol` 声明等）遇到第一处就停。
@@ -42,10 +44,10 @@ cd Tools/ProtocolExport
 
 | 文件 | 客户端 | 服务器 | 内容 |
 |------|:------:|:------:|------|
-| `OuterOpcode.cs`、`OuterEnum.cs`、`OuterMessage.cs` | ✅ | ✅ | Outer 的 OpCode 常量、枚举、消息类 |
-| `OuterMessageHelper.cs` | ✅ | | 每条能发给服务器的协议一个 `Session` 扩展方法 |
-| `InnerOpcode.cs`、`InnerEnum.cs`、`InnerMessage.cs` | | ✅ | Inner 的 OpCode 常量、枚举、消息类 |
-| `RoamingType.cs` | | ✅ | 漫游类型常量，如 `RoamingType.MapRoamingType` |
+| `OuterOpcode.*`、`OuterEnum.*`、`OuterMessage.*` | ✅ | ✅ | Outer 的 OpCode 常量、枚举、消息类（`cs`→`.cs`，`ts`→`.ts`） |
+| `OuterMessageHelper.*` | ✅ | | 每条能发给服务器的协议一个发送辅助方法 |
+| `InnerOpcode.*`、`InnerEnum.*`、`InnerMessage.*` | | ✅ | Inner 的 OpCode 常量、枚举、消息类 |
+| `RoamingType.*` | | ✅ | 漫游类型常量，如 `RoamingType.MapRoamingType` |
 
 所有生成代码都在 `namespace Fantasy` 下。输出目录里是普通的 `.cs` 文件，放在工程目录下就会被编译。通过 NuGet 安装框架时什么都不用做；通过源码安装时，项目要单独引用源码生成器，见 [通过源码安装](../00-Installation/02-Source.md#2-net-项目)。
 

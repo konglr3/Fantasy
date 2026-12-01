@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "module": "es6",
+    "target": "es6",
+    "strict": true,
+    "strictNullChecks": false,
+    "noEmitHelpers": true,
+    "sourceMap": false,
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "~/packages/*": [
+        "./packages/*",
+        "./library/packages/*"
+      ],
+      "~/packages/fantasy-laya": [
+        "./packages/fantasy-laya/src/index.ts"
+      ],
+      "~/packages/fantasy-laya/*": [
+        "./packages/fantasy-laya/*"
+      ],
+      "~/packages/fantasy-laya/src": [
+        "./packages/fantasy-laya/src/index.ts"
+      ],
+      "~/packages/fantasy-laya/src/*": [
+        "./packages/fantasy-laya/src/*"
+      ],
+      "@fantasy/laya": [
+        "./packages/fantasy-laya/src/index.ts"
+      ],
+      "@fantasy/laya/*": [
+        "./packages/fantasy-laya/src/*"
+      ]
+    }
+  },
+  "include": [
+    "./assets",
+    "./src",
+    "./engine",
+    "./packages/fantasy-laya/src/**/*.ts"
+  ]
+}

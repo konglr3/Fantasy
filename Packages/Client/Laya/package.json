@@ -1,0 +1,26 @@
+{
+  "name": "@fantasy/laya",
+  "version": "1.0.0",
+  "description": "Fantasy Next LayaAir TypeScript client SDK（基于 oops-net 二次开发）",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "keywords": [
+    "fantasy",
+    "laya",
+    "layaair",
+    "websocket",
+    "protobuf",
+    "typescript"
+  ],
+  "license": "MIT",
+  "peerDependencies": {},
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

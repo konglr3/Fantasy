@@ -108,7 +108,8 @@ public sealed class ProtocolExportCommand : RootCommand
             foreach (var target in codeGenerationInfo.CodeGenerationTarget)
             {
                 await GenerateProtocolFiles(target, protocolFile, ProtocolScope.Outer);
-                var roamingTypePath = Path.Combine(target.OutputDirectory, "RoamingType.cs");
+                var extension = TemplateHelper.GetFileExtension(target.Language);
+                var roamingTypePath = Path.Combine(target.OutputDirectory, $"RoamingType{extension}");
 
                 // 漫游类型只有服务端用：客户端按 OpCode 收发，不关心一条协议是不是漫游的、漫游到哪一类 Scene。
                 if (target.Destination == Destination.Client)
@@ -199,16 +200,17 @@ public sealed class ProtocolExportCommand : RootCommand
         var messageTemplate = protocolScope == ProtocolScope.Inner ? "inner_message.sbn" : "outer_message.sbn";
         var messageContent = TemplateHelper.RenderTemplate(target.Language, messageTemplate, model);
 
+        var extension = TemplateHelper.GetFileExtension(target.Language);
         Directory.CreateDirectory(target.OutputDirectory);
-        await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}Opcode.cs"), opcodeContent);
-        await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}Enum.cs"), enumContent);
-        await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}Message.cs"), messageContent);
+        await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}Opcode{extension}"), opcodeContent);
+        await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}Enum{extension}"), enumContent);
+        await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}Message{extension}"), messageContent);
 
         // 客户端：每条可以发给服务器的协议生成一个同名的扩展方法，session.C2G_Login(account) 这样用。
         if (model.IsClient && protocolScope == ProtocolScope.Outer)
         {
             var helperContent = TemplateHelper.RenderTemplate(target.Language, "outer_helper.sbn", model);
-            await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}MessageHelper.cs"), helperContent);
+            await File.WriteAllTextAsync(Path.Combine(target.OutputDirectory, $"{scopeName}MessageHelper{extension}"), helperContent);
         }
     }
     
@@ -262,6 +264,7 @@ public sealed class ProtocolExportCommand : RootCommand
             {
                 throw new ArgumentException($"-o 参数 '{value}' 的语言不能为空。");
             }
+            TemplateHelper.ValidateDestination(language, destination);
             TemplateHelper.ValidateTemplate(language, includeInner: destination == Destination.Server);
             
             if (string.IsNullOrWhiteSpace(directory))
