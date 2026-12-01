@@ -8,9 +8,8 @@
     "sourceMap": false,
     "experimentalDecorators": true,
     "skipLibCheck": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
-    "baseUrl": ".",
     "paths": {
       "~/packages/*": [
         "./packages/*",
